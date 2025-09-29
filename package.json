@@ -1,0 +1,22 @@
+{
+  "name": "msal-graph-mail-microservice-modular",
+  "version": "1.0.0",
+  "description": "Modular Node microservice for Microsoft Graph Mail automation (MSAL). Designed for agent integration (client-credentials) and optional delegated PKCE support.",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js"
+  },
+  "dependencies": {
+    "@azure/msal-node": "^3.11.0",
+    "body-parser": "^1.20.2",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2",
+    "express-session": "^1.17.3",
+    "node-fetch": "^2.6.7",
+    "winston": "^3.9.0"
+  },
+  "engines": {
+    "node": ">=16"
+  }
+}

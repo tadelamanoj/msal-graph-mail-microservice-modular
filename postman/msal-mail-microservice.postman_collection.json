@@ -1,0 +1,137 @@
+{
+  "info": {
+    "name": "MSAL Graph Mail Microservice (modular)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get App Token (app)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/token/app",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "token",
+            "app"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const resp = pm.response.json();",
+              "if (resp && resp.accessToken) pm.environment.set('app_access_token', resp.accessToken);",
+              "else if (resp && resp.access_token) pm.environment.set('app_access_token', resp.access_token);"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Messages - Unread (app)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{app_access_token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/app/messages/unread?user={{target_user}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "app",
+            "messages",
+            "unread"
+          ],
+          "query": [
+            {
+              "key": "user",
+              "value": "{{target_user}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "OTPs - Unread (app)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{app_access_token}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/app/messages/otps?user={{target_user}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "app",
+            "messages",
+            "otps"
+          ],
+          "query": [
+            {
+              "key": "user",
+              "value": "{{target_user}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Send Mail (app)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{app_access_token}}",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"to\": \"{{send_to}}\", \"subject\": \"Test from agent\", \"body\": \"Hello from agent\" }"
+        },
+        "url": {
+          "raw": "{{base_url}}/app/messages/send",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "app",
+            "messages",
+            "send"
+          ],
+          "query": [
+            {
+              "key": "user",
+              "value": "{{target_user}}"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
